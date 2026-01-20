@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para vos, con amor 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(120deg, #fde2e4, #e0f4ff, #fef6d8);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }.screen {
+  text-align: center;
+  max-width: 900px;
+  padding: 30px;
+  animation: fadeIn 1s ease;
+}
+
+h1 {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+p {
+  color: #666;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 25px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  background: #ff8fab;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.emotions {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.emotion {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #fff;
+  text-align: center;
+  font-weight: bold;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+}
+
+.emotion:hover { transform: scale(1.1); }
+
+.rosa { background: #f7a1c4; }
+.rojo { background: #e63946; }
+.azul { background: #457b9d; }
+.amarillo { background: #f9d976; color:#555; }
+.morado { background: #9d4edd; }
+.naranja { background: #f77f00; }
+
+.cardBox {
+  margin-top: 30px;
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: float 3s ease-in-out infinite;
+}
+
+.hidden { display: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+  </style>
+</head>
+<body><div class="screen" id="inicio">
+  <h1>💌 Para vos</h1>
+  <p>
+    Este detalle lo hice con cariño para ti, especialmente para tu cumple.
+    Espero que te guste y sepas lo mucho que te amo.
+  </p>
+  <button onclick="mostrarIndice()">Entrar</button>
+</div><div class="screen hidden" id="indice">
+  <h1>LÉELO CUANDO TE SIENTAS...</h1>
+  <div class="emotions">
+    <div class="emotion rosa" onclick="mostrarCarta('feliz')">Rosa<br>Feliz</div>
+    <div class="emotion rojo" onclick="mostrarCarta('enojado')">Rojo<br>Enojado</div>
+    <div class="emotion azul" onclick="mostrarCarta('triste')">Azul<br>Triste</div>
+    <div class="emotion amarillo" onclick="mostrarCarta('ansioso')">Amarillo<br>Ansioso</div>
+    <div class="emotion morado" onclick="mostrarCarta('extrañar')">Morado<br>Me extrañas</div>
+    <div class="emotion naranja" onclick="mostrarCarta('aburrido')">Naranja<br>Aburrido</div>
+  </div>  <div id="carta" class="cardBox hidden"></div>
+  <button class="hidden" id="otra" onclick="otraCarta()">Otra cartita 💕</button>
+</div><script>
+  const cartas = {
+    feliz: Array.from({length:30},(_,i)=>`Cuando estás feliz quiero que recuerdes que tu alegría también es la mía. Aunque estemos lejos, tu sonrisa llega hasta mí. (${i+1})`),
+    enojado: Array.from({length:30},(_,i)=>`Si estás enojado, respirá. Estoy acá para vos incluso a la distancia. No tenés que pasar esto solo. (${i+1})`),
+    triste: Array.from({length:30},(_,i)=>`Si estás triste, pensá en mis brazos rodeándote. La distancia no cambia lo mucho que te amo. (${i+1})`),
+    ansioso: Array.from({length:30},(_,i)=>`Todo va a estar bien. Paso a paso. Estoy orgullosa de vos y de lo que sos. (${i+1})`),
+    extrañar: Array.from({length:30},(_,i)=>`Si me extrañás, yo también te extraño. Cada día falta menos para volver a abrazarnos. (${i+1})`),
+    aburrido: Array.from({length:30},(_,i)=>`Si estás aburrido, acordate de todas las cosas que todavía nos faltan vivir juntos. (${i+1})`)
+  };
+
+  let estadoActual = null;
+  let usadas = {};
+
+  function mostrarIndice() {
+    document.getElementById('inicio').classList.add('hidden');
+    document.getElementById('indice').classList.remove('hidden');
+  }
+
+  function mostrarCarta(tipo) {
+    estadoActual = tipo;
+    if (!usadas[tipo]) usadas[tipo] = [];
+    otraCarta();
+  }
+
+  function otraCarta() {
+    const disponibles = cartas[estadoActual].filter(c => !usadas[estadoActual].includes(c));
+    if (disponibles.length === 0) {
+      document.getElementById('carta').innerText = 'Ya leíste todas las cartitas de esta emoción 💗';
+      return;
+    }
+    const carta = disponibles[Math.floor(Math.random()*disponibles.length)];
+    usadas[estadoActual].push(carta);
+    document.getElementById('carta').innerText = carta;
+    document.getElementById('carta').classList.remove('hidden');
+    document.getElementById('otra').classList.remove('hidden');
+  }
+</script></body>
+</html>
